@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Recetar Medicamento</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<h1>Recetar Medicamento</h1>
+
+<form th:action="@{/medico/recetas}" th:object="${recetaForm}" method="post">
+
+    <!-- Seleccionar Paciente -->
+    <label for="pacienteId">Paciente:</label>
+    <select id="pacienteId" name="pacienteId" required>
+        <option value="" disabled selected>Seleccione un paciente</option>
+        <option th:each="paciente : ${pacientes}"
+                th:value="${paciente.id}"
+                th:text="${paciente.nombre} + ' ' + ${paciente.apellido}">
+        </option>
+    </select>
+    <br/>
+
+    <!-- Seleccionar Medicamento -->
+    <label for="medicamentoId">Medicamento:</label>
+    <select id="medicamentoId" name="medicamentoId" required>
+        <option value="" disabled selected>Seleccione un medicamento</option>
+        <option th:each="medicamento : ${medicamentos}"
+                th:value="${medicamento.id}"
+                th:text="${medicamento.nombre}">
+        </option>
+    </select>
+    <br/>
+
+    <!-- Dosis -->
+    <label for="dosis">Dosis:</label>
+    <input type="text" id="dosis" th:field="*{dosis}" placeholder="Ej: 500mg cada 8h" required/>
+    <br/>
+
+    <!-- Frecuencia -->
+    <label for="frecuencia">Frecuencia:</label>
+    <input type="text" id="frecuencia" th:field="*{frecuencia}" placeholder="Ej: 3 veces al día" required/>
+    <br/>
+
+    <!-- Fecha de Caducidad -->
+    <label for="fechaCaducidad">Fecha de caducidad:</label>
+    <input type="date" id="fechaCaducidad" th:field="*{fechaCaducidad}" required/>
+    <br/><br/>
+
+    <button type="submit">Guardar Receta</button>
+</form>
+
+<!-- Mensaje de éxito -->
+<div th:if="${param.success}">
+    <p style="color: green;">✅ Receta registrada exitosamente.</p>
+</div>
+
+<a th:href="@{/medico/dashboard}">← Volver al Panel</a>
+
+</body>
+</html>

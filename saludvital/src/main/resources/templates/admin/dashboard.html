@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración | Salud Vital</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #2575fc);
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+            color: white;
+        }
+        
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        
+        /* Header */
+        .admin-header {
+            position: relative;
+            z-index: 3;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .admin-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .admin-logo i {
+            font-size: 28px;
+            background: linear-gradient(45deg, #3498db, #8e44ad);
+            padding: 12px;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .admin-logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logout-btn {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #c0392b, #e74c3c);
+        }
+        
+        /* Welcome Banner */
+        .admin-welcome {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 70px 20px;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(5px);
+            margin: 20px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeIn 1s ease;
+        }
+        
+        .admin-welcome h2 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #ffffff, #a3b1ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .admin-welcome p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+        }
+        
+        /* Dashboard Grid */
+        .admin-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 40px 40px;
+            margin-top: 20px;
+        }
+        
+        .admin-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+            position: relative;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .admin-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #3498db, #8e44ad);
+            z-index: 1;
+        }
+        
+        .admin-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .admin-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #3498db, #8e44ad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .admin-card-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .admin-card-description {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+        
+        .admin-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #3498db;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-link:hover {
+            color: #2980b9;
+            gap: 12px;
+        }
+        
+        /* Footer */
+        .admin-footer {
+            position: relative;
+            z-index: 3;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
+        }
+        
+        .floating {
+            animation: floating 4s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .admin-header {
+                flex-direction: column;
+                gap: 20px;
+                padding: 15px;
+            }
+            
+            .admin-welcome {
+                padding: 40px 15px;
+                margin: 10px 15px;
+            }
+            
+            .admin-welcome h2 {
+                font-size: 32px;
+            }
+            
+            .admin-grid {
+                padding: 0 15px 30px;
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo animado con particles.js -->
+    <div id="particles-js"></div>
+    
+    <!-- Header -->
+    <header class="admin-header">
+        <div class="admin-logo">
+            <i class="fas fa-shield-alt"></i>
+            <h1>Salud Vital - Administración</h1>
+        </div>
+        
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+            </button>
+        </form>
+    </header>
+    
+    <!-- Welcome Banner -->
+    <section class="admin-welcome floating">
+        <h2>Bienvenido al Panel de Administración</h2>
+        <p>Gestiona todas las operaciones del sistema de salud con las herramientas de administrador</p>
+    </section>
+    
+    <!-- Dashboard Grid -->
+    <div class="admin-grid">
+        <!-- Gestión de Pacientes -->
+        <a th:href="@{/pacientes}" class="admin-card">
+            <i class="fas fa-users admin-icon"></i>
+            <h3 class="admin-card-title">Gestión de Pacientes</h3>
+            <p class="admin-card-description">Administre los registros de pacientes, historiales médicos y datos personales.</p>
+            <span class="admin-link">Administrar pacientes <i class="fas fa-arrow-right"></i></span>
+        </a>
+        
+        <!-- Gestión de Médicos -->
+        <a th:href="@{/medicos}" class="admin-card">
+            <i class="fas fa-user-md admin-icon"></i>
+            <h3 class="admin-card-title">Gestión de Médicos</h3>
+            <p class="admin-card-description">Gestione la información de los médicos, especialidades y horarios disponibles.</p>
+            <span class="admin-link">Administrar médicos <i class="fas fa-arrow-right"></i></span>
+        </a>
+        
+        <!-- Gestión de Citas -->
+        <a th:href="@{/citas}" class="admin-card">
+            <i class="fas fa-calendar-check admin-icon"></i>
+            <h3 class="admin-card-title">Gestión de Citas</h3>
+            <p class="admin-card-description">Programe, modifique y supervise todas las citas médicas del sistema.</p>
+            <span class="admin-link">Administrar citas <i class="fas fa-arrow-right"></i></span>
+        </a>
+        
+        <!-- Gestión de Medicamentos -->
+        <a th:href="@{/medicamentos}" class="admin-card">
+            <i class="fas fa-pills admin-icon"></i>
+            <h3 class="admin-card-title">Gestión de Medicamentos</h3>
+            <p class="admin-card-description">Administre el inventario de medicamentos, dosis y disponibilidad.</p>
+            <span class="admin-link">Administrar medicamentos <i class="fas fa-arrow-right"></i></span>
+        </a>
+        
+        <!-- Historial Médico -->
+        <a th:href="@{/historial}" class="admin-card">
+            <i class="fas fa-file-medical admin-icon"></i>
+            <h3 class="admin-card-title">Historial Médico</h3>
+            <p class="admin-card-description">Acceda y gestione los historiales médicos completos de todos los pacientes.</p>
+            <span class="admin-link">Ver historiales <i class="fas fa-arrow-right"></i></span>
+        </a>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="admin-footer">
+        <p>&copy; 2025 Salud Vital. Todos los derechos reservados.</p>
+    </footer>
+    
+    <script>
+        // Configuración de particles.js para el fondo animado
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#ffffff" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: false },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#ffffff",
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2.5,
+                    direction: "none",
+                    random: false,
+                    straight: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "grab" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                }
+            }
+        });
+        
+        // Efecto hover en las tarjetas
+        document.querySelectorAll('.admin-card').forEach(card => {
+            card.addEventListener('mouseover', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseout', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

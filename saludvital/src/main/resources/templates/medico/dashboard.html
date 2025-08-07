@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Médico</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+    <header>
+        <h1>Bienvenido, Dr. <span th:text="${medico.nombre}">Nombre</span></h1>
+        <p><strong>Especialidad:</strong> <span th:text="${medico.especialidad}">Especialidad</span></p>
+    </header>
+
+    <hr>
+
+    <section>
+        <h2>Opciones</h2>
+        <nav>
+            <ul>
+                <li><a th:href="@{/medico/citas}">🗓️ Ver mis citas</a></li>
+                <li><a th:href="@{/medico/recetas}">💊 Recetar medicamentos</a></li>
+                <li><a th:href="@{/medico/historial}">📋 Ver historial de pacientes</a></li>
+            </ul>
+        </nav>
+    </section>
+
+    <footer>
+        <a th:href="@{/logout}">🔒 Cerrar sesión</a>
+    </footer>
+
+</body>
+</html>

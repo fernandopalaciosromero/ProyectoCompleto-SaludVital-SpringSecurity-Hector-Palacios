@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Paciente</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #2575fc);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        
+        .register-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            margin: 30px;
+        }
+        
+        .register-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            z-index: -1;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 18px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+        
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: white;
+            font-weight: 500;
+        }
+        
+        .form-group i {
+            position: absolute;
+            left: 15px;
+            top: 40px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 18px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 14px 14px 14px 45px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .form-group input:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+        }
+        
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .checkbox-group input {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .checkbox-group label {
+            color: white;
+            cursor: pointer;
+        }
+        
+        .alergias-container {
+            margin-top: 15px;
+            padding-left: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .error-message {
+            color: #ff6b6b;
+            font-size: 14px;
+            margin-top: 5px;
+            font-weight: 500;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-register {
+            background: linear-gradient(45deg, #3498db, #8e44ad);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn-register:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #2980b9, #9b59b6);
+        }
+        
+        .messages {
+            margin: 25px 0;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .alert-success {
+            background: rgba(46, 204, 113, 0.3);
+            color: white;
+            border: 1px solid rgba(46, 204, 113, 0.5);
+        }
+        
+        .alert-danger {
+            background: rgba(231, 76, 60, 0.3);
+            color: white;
+            border: 1px solid rgba(231, 76, 60, 0.5);
+        }
+        
+        .login-link {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 20px;
+            font-size: 17px;
+        }
+        
+        .login-link a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .login-link a:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo animado con particles.js -->
+    <div id="particles-js"></div>
+    
+    <div class="register-container floating">
+        <div class="header">
+            <h1><i class="fas fa-user-plus"></i> Registro de Paciente</h1>
+            <p>Complete el formulario para crear una nueva cuenta</p>
+        </div>
+        
+        <!-- Mensajes de éxito/error -->
+        <div class="messages">
+            <div th:if="${param.success}" class="alert alert-success">
+                <i class="fas fa-check-circle"></i> ¡Registro exitoso! Ahora podés iniciar sesión.
+            </div>
+            
+            <div th:if="${error}" class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i> <span th:text="${error}"></span>
+            </div>
+        </div>
+        
+        <form th:action="@{/register}" th:object="${registroForm}" method="post">
+            <div class="form-grid">
+                <!-- Columna izquierda -->
+                <div>
+                    <!-- Usuario -->
+                    <div class="form-group">
+                        <label for="username"><i class="fas fa-user"></i> Nombre de Usuario</label>
+                        <div class="input-container">
+                            <i class="fas fa-user"></i>
+                            <input type="text" th:field="*{username}" id="username" placeholder="Ingrese su usuario" required />
+                        </div>
+                        <div class="error-message" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+                    </div>
+                    
+                    <!-- Contraseña -->
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-lock"></i> Contraseña</label>
+                        <div class="input-container">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" th:field="*{password}" id="password" placeholder="Cree una contraseña segura" required />
+                        </div>
+                        <div class="error-message" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+                    </div>
+                    
+                    <!-- Nombre -->
+                    <div class="form-group">
+                        <label for="nombre"><i class="fas fa-id-card"></i> Nombre completo</label>
+                        <div class="input-container">
+                            <i class="fas fa-id-card"></i>
+                            <input type="text" th:field="*{nombre}" id="nombre" placeholder="Nombre completo" required />
+                        </div>
+                        <div class="error-message" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+                    </div>
+                    
+                    <!-- Identificación -->
+                    <div class="form-group">
+                        <label for="numeroIdentificacion"><i class="fas fa-id-badge"></i> Número de identificación</label>
+                        <div class="input-container">
+                            <i class="fas fa-id-badge"></i>
+                            <input type="text" th:field="*{numeroIdentificacion}" id="numeroIdentificacion" placeholder="Documento de identidad" required />
+                        </div>
+                        <div class="error-message" th:if="${#fields.hasErrors('numeroIdentificacion')}" th:errors="*{numeroIdentificacion}"></div>
+                    </div>
+                </div>
+                
+                <!-- Columna derecha -->
+                <div>
+                    <!-- Fecha de nacimiento -->
+                    <div class="form-group">
+                        <label for="fechaNacimiento"><i class="fas fa-birthday-cake"></i> Fecha de nacimiento</label>
+                        <div class="input-container">
+                            <i class="fas fa-birthday-cake"></i>
+                            <input type="date" th:field="*{fechaNacimiento}" id="fechaNacimiento" required />
+                        </div>
+                        <div class="error-message" th:if="${#fields.hasErrors('fechaNacimiento')}" th:errors="*{fechaNacimiento}"></div>
+                    </div>
+                    
+                    <!-- Teléfono -->
+                    <div class="form-group">
+                        <label for="telefono"><i class="fas fa-phone"></i> Teléfono</label>
+                        <div class="input-container">
+                            <i class="fas fa-phone"></i>
+                            <input type="text" th:field="*{telefono}" id="telefono" placeholder="Número de contacto" required />
+                        </div>
+                        <div class="error-message" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></div>
+                    </div>
+                    
+                    <!-- Dirección -->
+                    <div class="form-group">
+                        <label for="direccion"><i class="fas fa-home"></i> Dirección</label>
+                        <div class="input-container">
+                            <i class="fas fa-home"></i>
+                            <input type="text" th:field="*{direccion}" id="direccion" placeholder="Dirección completa" required />
+                        </div>
+                        <div class="error-message" th:if="${#fields.hasErrors('direccion')}" th:errors="*{direccion}"></div>
+                    </div>
+                    
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                        <div class="input-container">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" th:field="*{email}" id="email" placeholder="correo@ejemplo.com" required />
+                        </div>
+                        <div class="error-message" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Alergias -->
+            <div class="checkbox-group">
+                <input type="checkbox" th:field="*{tieneAlergias}" id="checkAlergias" />
+                <label for="checkAlergias">¿Tiene alergias?</label>
+                <div class="error-message" th:if="${#fields.hasErrors('tieneAlergias')}" th:errors="*{tieneAlergias}"></div>
+            </div>
+            
+            <div id="alergiasDiv" class="alergias-container" style="display: none;">
+                <div class="form-group">
+                    <label for="listaAlergias"><i class="fas fa-allergies"></i> Lista de alergias (si aplica)</label>
+                    <div class="input-container">
+                        <i class="fas fa-allergies"></i>
+                        <input type="text" th:field="*{listaAlergias}" id="listaAlergias" placeholder="Ej: Penicilina, polen, etc." />
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn-register">Registrarse</button>
+        </form>
+        
+        <div class="login-link">
+            <p>¿Ya tenés cuenta? <a th:href="@{/login}">Iniciar sesión</a></p>
+        </div>
+    </div>
+    
+    <script>
+        // Configuración de particles.js para el fondo animado
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#ffffff" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: false },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#ffffff",
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 3,
+                    direction: "none",
+                    random: false,
+                    straight: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "grab" },
+                    onclick: { enable: true, mode: "push" },
+                    resize: true
+                }
+            }
+        });
+        
+        // Mostrar/ocultar campo de alergias
+        document.addEventListener("DOMContentLoaded", function() {
+            const alergiasCheckbox = document.getElementById("checkAlergias");
+            const alergiasDiv = document.getElementById("alergiasDiv");
+            
+            // Función para mostrar/ocultar alergias
+            function toggleAlergias() {
+                if (alergiasCheckbox.checked) {
+                    alergiasDiv.style.display = "block";
+                } else {
+                    alergiasDiv.style.display = "none";
+                }
+            }
+            
+            // Inicializar estado
+            toggleAlergias();
+            
+            // Escuchar cambios
+            alergiasCheckbox.addEventListener("change", toggleAlergias);
+            
+            // Efecto hover en botón
+            const btnRegister = document.querySelector('.btn-register');
+            btnRegister.addEventListener('mouseover', function() {
+                this.style.transform = 'translateY(-3px)';
+            });
+            
+            btnRegister.addEventListener('mouseout', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

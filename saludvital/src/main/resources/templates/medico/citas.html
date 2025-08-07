@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Citas</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+    <h1>Mis Citas - Dr. <span th:text="${medico.nombre}">Nombre</span></h1>
+    <p><strong>Especialidad:</strong> <span th:text="${medico.especialidad}">Especialidad</span></p>
+
+    <hr>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Fecha y Hora</th>
+                <th>Paciente</th>
+                <th>Motivo</th>
+                <th>Consultorio</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="cita : ${citas}">
+                <td th:text="${#temporals.format(cita.fechaHora, 'dd/MM/yyyy HH:mm')}">Fecha</td>
+                <td th:text="${cita.paciente.nombre}">Paciente</td>
+                <td th:text="${cita.motivo}">Motivo</td>
+                <td th:text="${cita.consultorio}">Consultorio</td>
+                <td>
+                    <span th:text="${cita.estado}">Estado</span>
+                </td>
+                <td>
+                    <form th:if="${cita.estado.name() == 'ACTIVA'}" th:action="@{'/medico/citas/' + ${cita.id} + '/cancelar'}" method="post">
+                        <button type="submit">Cancelar</button>
+                    </form>
+                    <span th:if="${cita.estado.name() == 'CANCELADA'}">—</span>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+    <a th:href="@{/medico/dashboard}">⬅ Volver al panel</a>
+
+</body>
+</html>
